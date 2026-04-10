@@ -22,8 +22,12 @@ def menu():
             resolver_cateto()
         elif opcion == "4":
             historial = mostrar_historial()
-            for fila in historial:
-                print(fila)
+            print("\n--- HISTORIAL DE CONSULTAS ---")
+            if not historial:
+                print("El historial está vacío.")
+            else:
+                for fila in historial:
+                    print(f"[ID: {fila[0]}] Operación: {fila[1]} | Resultado: {fila[2]}")
         elif opcion == "5":
             print("Saliendo del asistente...")
             break
